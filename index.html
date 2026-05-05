@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+</head>
+
+<link rel="stylesheet" href="style.css">
+<body>
+
+    <h2>Formulário do Gagau</h2>
+
+   <form action="https://sheetdb.io/api/v1/x2x9901y608en" method="post">
+
+    <input type="text" name="data[Nome]" placeholder="Nome"><br><br>
+
+    <input type="text" name="data[Sobrenome]" placeholder="Sobrenome"><br><br>
+
+    <input type="email" name="data[E-mail]" placeholder="Email"><br><br>
+
+    <input type="password" name="data[Senha]" placeholder="Senha"><br><br>
+
+    <input type="number" name="data[Idade]" placeholder="Idade"><br><br>
+
+    <input type="tel" name="data[Telefone]" 
+     placeholder="Telefone"
+     pattern= "[0-9]{10,11}"><br> </br>
+     
+    <input type="text" name="data[Cidade]" placeholder="Cidade"><br><br>
+
+    <input type="text" name="data[Estado]" placeholder="Estado"><br><br>
+
+    <input type="text" name="data[Curso]" placeholder="Curso"><br><br>
+
+<select name="data[Sexo]" required>
+    <option value="">Sexo</option>
+    <option value="Masculino">Masculino</option>
+    <option value="Feminino">Feminino</option>
+    <option value="Outro">Outro</option>
+</select>
+
+<br></br>
+
+    <button type="submit">Enviar</button>
+
+</form>
+</form>
+
+<script>
+const form = document.querySelector("form");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault(); 
+
+    const dados = new FormData(form);
+
+    fetch("https://sheetdb.io/api/v1/x2x9901y608en", {
+        method: "POST",
+        body: dados
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert("Formulário enviado com sucesso! 🚀");
+        form.reset();
+    })
+    .catch(error => {
+        alert("Erro ao enviar. Tente novamente!");
+    });
+});
+</script>
+</body>
+</html>
